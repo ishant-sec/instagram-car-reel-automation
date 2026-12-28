@@ -1,0 +1,28 @@
+name: Daily Viral Car Reel Uploader
+
+on:
+  schedule:
+    - cron: '30 6 * * *' # 12:00 PM IST daily
+  workflow_dispatch: # Allows manual test runs from GitHub Actions tab
+
+jobs:
+  upload-reel:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Publish Instagram Reel
+        env:
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          VIDEO_URL: ${{ secrets.VIDEO_URL }}
+        run: python upload_reel.py
