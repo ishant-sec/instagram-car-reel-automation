@@ -1,0 +1,13 @@
+{
+  "builtin": "schedule",
+  "args": [
+    "CRON_TZ=Asia/Kolkata 0 12 * * *",
+    "agentapi",
+    "new-conversation",
+    "--",
+    "Create and upload a daily viral car-related Instagram Reel using the Instagram Graph API. 1) Pick a trending/viral car topic (e.g., supercar cold starts, rare JDM/hypercar builds, dramatic rolling shots, or automotive comparisons) and write a punchy hook, engaging caption, and relevant car hashtags. 2) Source or generate a vertical 9:16 video clip (e.g., from a local queue folder or video generation tool) and ensure it meets Instagram Reels specs (MP4, 9:16, 15-60s). 3) Upload and publish the Reel to Instagram via the Instagram Graph API (POST /{ig-user-id}/media with media_type=REELS and video_url, poll container status until FINISHED, then POST /{ig-user-id}/media_publish) using the user's configured Meta/Instagram credentials (IG_USER_ID and IG_ACCESS_TOKEN). 4) Log the published Reel URL/ID, caption, and status, and notify the user if credentials or a public video URL are missing."
+  ],
+  "restart_policy": "always",
+  "display_name": "Daily Viral Car Reel Uploader",
+  "description": "Every day at 12:00 PM (Asia/Kolkata), prepares a viral car-related vertical video and publishes it as an Instagram Reel via the Instagram Graph API."
+}
