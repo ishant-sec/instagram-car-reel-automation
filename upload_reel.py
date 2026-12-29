@@ -59,7 +59,7 @@ def publish_reel(ig_user_id: str, access_token: str, video_url: str, caption: st
     container_id = create_resp.json()["id"]
     print(f"Created container: {container_id}")
 
-    for _ in range(30):
+    for _ in range(60):
         status_resp = requests.get(
             f"{BASE_URL}/{container_id}",
             params={"fields": "status_code", "access_token": access_token},
